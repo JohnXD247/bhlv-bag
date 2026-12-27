@@ -11,7 +11,7 @@ button,select,input{font:inherit;color:#fff;background:#191c2b;border:1px solid 
 button{cursor:pointer;font-weight:600}button.main{background:#00a5e0;border-color:#00a5e0;color:#001018;width:100%;font-size:18px}button.send{background:#ff2896;border-color:#ff2896;color:#1a0010}
 button:disabled{opacity:.4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row>*{flex:1 1 auto}
 #status{padding:10px 12px;border-radius:10px;background:#12141f;margin:10px 0;overflow-wrap:anywhere}#status.err{background:#4a1020}#status.ok{background:#0d3a22}
-#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#grid button{padding:4px;min-height:0;font-size:12px;font-weight:500}#grid img{width:100%;display:block;image-rendering:pixelated;border-radius:6px;background:#000;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{padding:4px;min-height:0;font-size:12px;font-weight:500}.grid img{width:100%;display:block;image-rendering:pixelated;border-radius:6px;background:#000;margin-bottom:4px}
 #pv{display:block;width:min(62vw,270px);margin:12px auto;image-rendering:pixelated;background:#000;border:2px solid #3a4060;border-radius:8px;touch-action:none}
 progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:#c3c8dc}label input[type=range]{width:100%;padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:260px;overflow:auto;background:#000;padding:8px}.sm{font-size:13px;color:#a7adc4}[hidden]{display:none!important}
 </style></head><body>
@@ -19,7 +19,7 @@ progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:
 <button class="main" id="connect">Connect to bag</button>
 <div id="status" role="status">Close LOY SPACE on every phone, turn the bag on, then tap Connect.</div>
 <h2>1. Pick something</h2>
-<div id="grid"></div>
+<div class="sm">Shirt art</div><div id="grid2" class="grid"></div><div class="sm">BHLV basics</div><div id="grid" class="grid"></div>
 <div class="row"><button id="test">Test pattern</button><button id="pick">My photo, GIF or video</button></div>
 <input type="file" id="file" accept="image/*,video/*" hidden>
 <div class="row"><input id="txt" placeholder="Or type a message" maxlength="80" aria-label="Message"><select id="fx" aria-label="Text style"><option value="still">Still</option><option value="scroll">Scroll</option></select><select id="col" aria-label="Text color"><option value="#00beff">Cyan</option><option value="#ff2896">Pink</option><option value="#ffcd1e">Yellow</option><option value="#ffffff">White</option></select><button id="mk">Make</button></div>
@@ -137,8 +137,8 @@ async function decode(blob){
     URL.revokeObjectURL(v.src);return pics}
   return[await createImageBitmap(blob)]}
 async function load(blob,name,mine){try{say('Preparing '+name+'...');const pics=await decode(blob);src={pics,name,fps:FPS};view={z:1,x:0,y:0};$('zoom').value=1;$('crop').hidden=!mine;redraw();say(name+' is ready.')}catch(e){say('Could not open that file: '+e.message,'err')}}
-[['01-logo-neon.gif','Logo'],['02-bhlv-big.gif','BHLV'],['03-ask-me.gif','Ask me'],['04-hey-ces.gif','Hey CES'],['05-what-we-do.gif','What we do'],['06-wellness-crew.gif','Crew'],['07-qr-code.png','QR code'],['08-logo-scroll.gif','Scroll']].forEach(([f,n])=>{
-  const b=document.createElement('button'),i=new Image();i.src='designs/'+f;i.alt='';b.append(i,n);b.onclick=async()=>{const r=await fetch('designs/'+f);if(!r.ok)return say('Design not found.','err');load(await r.blob(),n,false)};$('grid').append(b)});
+[['s3-wtf-story.gif','WTF story'],['s1-wtf-drips.gif','WTF drips'],['s2-wtf-stamp.gif','WTF stamp'],['s4-braintap-neon.gif','Brain neon'],['s5-braintap-marquee.gif','Brain sign'],['s6-recharging-cells.gif','Cells'],['s7-american-made.gif','American'],['s8-frequency.gif','Frequency'],['01-logo-neon.gif','Logo'],['02-bhlv-big.gif','BHLV'],['03-ask-me.gif','Ask me'],['04-hey-ces.gif','Hey CES'],['05-what-we-do.gif','What we do'],['06-wellness-crew.gif','Crew'],['07-qr-code.png','QR code'],['08-logo-scroll.gif','Scroll']].forEach(([f,n])=>{
+  const b=document.createElement('button'),i=new Image();i.src='designs/'+f;i.alt='';b.append(i,n);b.onclick=async()=>{const r=await fetch('designs/'+f);if(!r.ok)return say('Design not found.','err');load(await r.blob(),n,false)};$(f[0]==='s'?'grid2':'grid').append(b)});
 $('test').onclick=()=>{src=null;$('crop').hidden=true;const x=cv();['#f00','#0f0','#00f','#fff'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i%2*W/2,(i>>1)*H/2,W/2,H/2)});x.fillStyle='#000';x.fillRect(W/2-12,H/2-12,24,24);setArt('Test pattern',[grab(x)])};
 $('mk').onclick=async()=>{const t=$('txt').value.trim().toUpperCase();if(!t)return $('txt').focus();src=null;$('crop').hidden=true;try{await document.fonts.load('40px Bangers')}catch{}
   const font=s=>`${s}px Bangers,Impact,sans-serif`,c=$('col').value,frames=[];
@@ -154,6 +154,6 @@ pv.onpointermove=e=>{if(drag){view.x=(e.clientX-drag[0])*W/pv.clientWidth;view.y
 $('light').onchange=e=>run(async()=>{const r=await cmd([6,2,0,+e.target.value]);if(!r||r[0]!==0)throw Error('The bag did not change brightness.')});
 $('connect').onclick=()=>connect(false);$('all').onclick=()=>connect(true);$('send').onclick=send;$('cancel').onclick=()=>stop=true;
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('log').textContent);say('Log copied.')}catch{say('Could not copy. Take a screenshot of the log instead.','err')}};
-function ui(){$('send').disabled=!wr||!art||busy;$('send').textContent=!wr?'Connect first':!art?'Pick something first':busy?'Working...':'Send to bag';$('light').disabled=!wr||busy;$('connect').disabled=busy;$('connect').textContent=wr?'Connected. Tap to reconnect':'Connect to bag';for(const b of document.querySelectorAll('#saved button,#grid button,#test,#pick,#mk,#zoom'))b.disabled=busy}
+function ui(){$('send').disabled=!wr||!art||busy;$('send').textContent=!wr?'Connect first':!art?'Pick something first':busy?'Working...':'Send to bag';$('light').disabled=!wr||busy;$('connect').disabled=busy;$('connect').textContent=wr?'Connected. Tap to reconnect':'Connect to bag';for(const b of document.querySelectorAll('#saved button,.grid button,#test,#pick,#mk,#zoom'))b.disabled=busy}
 ui();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>log('offline mode unavailable: '+e.message));
 </script></body></html>

@@ -1,6 +1,9 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 6;
+self.VERSION = 7;
 self.PRESETS = [
+  ['x4-johnxd-flag.gif', 'JohnXD flag'],
+  ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
+  ['x5-johnxd-sunset.gif', 'JohnXD sunset'],
   ['v1-h2-oh-yeah.gif', 'H2-Oh yeah'],
   ['v2-drink-that.gif', 'Drink that'],
   ['v3-small-molecule.gif', 'Molecule'],
@@ -48,6 +51,7 @@ self.PRESETS = [
 self.FOLDERS = [
   ['Las Vegas', ['The Strip', 'Sphere', 'Welcome', 'Jackpot', 'Vegas logo', 'Vegas crew', 'Nevada']],
   ['BrainTap', ['Brain flex', 'Brain pool', 'Brain neon', 'Brain sign']],
+  ['JohnXD', ['JohnXD flag', 'JohnXD Elvis', 'JohnXD sunset', 'Submariner']],
   ['Hydrogen', ['H2-Oh yeah', 'Drink that', 'Molecule', 'Hydrogen']],
   ['PEMF', ['Pulse that', 'Recharge', 'Feel pulse', 'PEMF owl', 'Frequency']],
   ['B3 BFR bands', ['Get pumped', 'Lift light', 'BFR', 'Nevada']],
@@ -59,10 +63,10 @@ self.FOLDERS = [
 ];
 // CES 2027 day sets: tab, theme, designs in rotation order.
 self.DAYS = [
-  ['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','Sphere','Welcome','Jackpot','Brain flex','Drink that','QR soft']],
+  ['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','JohnXD flag','Sphere','Welcome','Jackpot','Brain flex','Drink that','QR soft']],
   ['Tue 5','Media day 2: brain and PEMF',['Brain neon','Pulse that','Frequency','Recharge','Brain pool','Feel pulse','QR soft']],
   ['Wed 6','Opening day: hydrogen and red light',['Welcome','H2-Oh yeah','Red light','Drink that','Molecule','Cells','QR soft']],
   ['Thu 7','Strength day: B3 bands and OsteoStrong',['Get pumped','Bad bone','Lift light','Skeleton','BFR','Jackpot','QR soft']],
-  ['Fri 8','Heroes day: American made',['The Strip','American','OWH','JTF K9s','Submariner','Chakra','QR soft']],
+  ['Fri 8','Heroes day: American made',['The Strip','JohnXD flag','American','OWH','JTF K9s','Submariner','Chakra','QR soft']],
   ['Sat 9','Finale: the greatest hits',['The Strip','WTF story','Sphere','Get pumped','Brain flex','Skeleton','Jackpot','QR soft']],
 ];

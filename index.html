@@ -12,14 +12,17 @@ button{cursor:pointer;font-weight:600}button.main{background:#00a5e0;border-colo
 button:disabled{opacity:.4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row>*{flex:1 1 auto}
 #status{padding:10px 12px;border-radius:10px;background:#12141f;margin:10px 0;overflow-wrap:anywhere}#status.err{background:#4a1020}#status.ok{background:#0d3a22}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{padding:4px;min-height:0;font-size:12px;font-weight:500}.grid img{width:100%;display:block;image-rendering:pixelated;border-radius:6px;background:#000;margin-bottom:4px}
+#livebox{display:flex;gap:14px;align-items:center;background:#12141f;border:2px solid #3dff8a;border-radius:12px;padding:10px;margin:12px 0}#livebox img{width:84px;aspect-ratio:3/4;object-fit:contain;image-rendering:pixelated;background:#000;border-radius:6px}#livebox b{display:block;font-size:20px;overflow-wrap:anywhere}#livebox span{color:#3dff8a;font-weight:700;font-size:13px;letter-spacing:1px}
+.grid .live{border:3px solid #3dff8a;color:#3dff8a;font-weight:800}.grid .del{border-color:#ff4b4b;color:#ff8a8a}.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:#000;border-radius:6px;margin-bottom:4px;font-size:26px;color:#6c7391}
 #pv{display:block;width:min(62vw,270px);margin:12px auto;image-rendering:pixelated;background:#000;border:2px solid #3a4060;border-radius:8px;touch-action:none}
 progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:#c3c8dc}label input[type=range]{width:100%;padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:260px;overflow:auto;background:#000;padding:8px}.sm{font-size:13px;color:#a7adc4}[hidden]{display:none!important}
 </style></head><body>
 <h1>BHLV Bag</h1>
 <button class="main" id="connect">Connect to bag</button>
 <div id="status" role="status">Close LOY SPACE on every phone, turn the bag on, then tap Connect.</div>
+<div id="livebox" hidden><img id="liveimg" alt=""><div><span>LIVE NOW</span><b id="livename"></b><small class="sm" id="liveslot"></small></div></div>
 <h2>1. Pick something</h2>
-<div class="sm">Shirt art</div><div id="grid2" class="grid"></div><div class="sm">BHLV basics</div><div id="grid" class="grid"></div>
+<div class="sm">New: pilot designs</div><div id="grid3" class="grid"></div><div class="sm">Shirt art</div><div id="grid2" class="grid"></div><div class="sm">BHLV basics</div><div id="grid" class="grid"></div>
 <div class="row"><button id="test">Test pattern</button><button id="pick">My photo, GIF or video</button></div>
 <input type="file" id="file" accept="image/*,video/*" hidden>
 <div class="row"><input id="txt" placeholder="Or type a message" maxlength="80" aria-label="Message"><select id="fx" aria-label="Text style"><option value="still">Still</option><option value="scroll">Scroll</option></select><select id="col" aria-label="Text color"><option value="#00beff">Cyan</option><option value="#ff2896">Pink</option><option value="#ffcd1e">Yellow</option><option value="#ffffff">White</option></select><button id="mk">Make</button></div>
@@ -32,7 +35,8 @@ progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:
 <button class="main send" id="send" disabled>Send to bag</button>
 <div class="row"><progress id="prog" max="1" value="0" hidden></progress><button id="cancel" hidden>Cancel</button></div>
 <h2>On the bag</h2>
-<div class="row" id="saved"><span class="sm">Connect to see what is saved.</span></div>
+<div class="sm" id="savedhint">Connect to see what is saved.</div><div class="grid" id="saved"></div>
+<div class="row"><button id="del" disabled>Delete a design from the bag</button></div>
 <label>Brightness <input type="range" id="light" min="1" max="15" value="8" disabled></label>
 <details><summary class="sm" style="margin-top:20px">Troubleshooting</summary>
 <div class="row"><label>Block size <select id="blk"><option value="960">Normal (960)</option><option value="196">Small (196)</option></select></label><label>Bluetooth piece <select id="mtu"><option>180</option><option>100</option><option>20</option></select></label></div>
@@ -40,6 +44,7 @@ progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:
 <script>
 'use strict';
 const $=id=>document.getElementById(id), SVC=0xfff0, W2=0xfff2, N1=0xfff1, FPS=10, MAXSEC=10;
+const PRESETS=[['t1-bfr-muscle.gif','BFR'],['t2-stronger-bones.gif','Bones'],['t3-osteostrong-skeleton.gif','OsteoStrong'],['t4-foundation-first.gif','Foundation'],['t5-hydrogen.gif','Hydrogen'],['t6-braintap-flex.gif','Brain flex'],['t7-braintap-poolside.gif','Brain pool'],['t8-owh-eagle.gif','OWH'],['t9-jtf-k9s.gif','JTF K9s'],['ta-chakra-wings.gif','Chakra'],['tb-nevada-bfr.gif','Nevada'],['tc-submariner.gif','Submariner'],['s3-wtf-story.gif','WTF story'],['s1-wtf-drips.gif','WTF drips'],['s2-wtf-stamp.gif','WTF stamp'],['s4-braintap-neon.gif','Brain neon'],['s5-braintap-marquee.gif','Brain sign'],['s6-recharging-cells.gif','Cells'],['s7-american-made.gif','American'],['s8-frequency.gif','Frequency'],['01-logo-neon.gif','Logo'],['03-ask-me.gif','Ask me'],['06-wellness-crew.gif','Crew'],['07-qr-code.png','QR code']];
 let W=96,H=128,dev=null,wr=null,sno=1,rx=[],waiters=new Map(),busy=false,stop=false,playlist=[],art=null,src=null,view={z:1,x:0,y:0},timer=0;
 const log=s=>{const l=$('log');l.textContent+=new Date().toISOString().slice(11,23)+' '+s+'\n';l.scrollTop=l.scrollHeight};
 const say=(s,c='')=>{$('status').textContent=s;$('status').className=c;log('* '+s)};
@@ -57,7 +62,7 @@ function program(gif,w,h,slot,secs,chunk){const p=slot-1,pre=[9,1,1,12,1,p,13,1,
   out.push([0x18,4,2,p,0,0xFF]);return out}
 function onRx(e){const v=e.target.value,b=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);rx.push(...b);
   for(;;){let i=0;while(i<rx.length-1&&!(rx[i]===0xAA&&rx[i+1]===0x55))i++;if(i)rx.splice(0,i);if(rx.length<6)return;const n=6+(rx[4]|rx[5]<<8);if(rx.length<n)return;
-    const f=rx.splice(0,n),id=f[6]|f[7]<<8;log('RX '+hex(f));if(f[9]&0x80&&waiters.has(id)){waiters.get(id)(f.slice(10,-2));waiters.delete(id)}}}
+    const f=rx.splice(0,n),id=f[6]|f[7]<<8;log('RX '+hex(f));if(f[9]&0x80&&waiters.has(id)){waiters.get(id)(f.slice(10,-2));waiters.delete(id)}else if(f[9]===6){for(const[t,v]of tlvs(f.slice(10,-2)))if(t===0x36){setLive(v);if(used)renderSaved()}}}}
 async function xfer(payload,type=2,wait=4000,tries=2){
   const id=sno;sno=sno%65535+1;const f=frame(payload,id,type),size=+$('mtu').value;
   for(let t=0;t<tries;t++){
@@ -88,13 +93,28 @@ async function slots(){
   used=new Set();let ok=true;
   for(const s of[0,20,40]){const r=await cmd([0x35,20,...Array.from({length:20},(_,i)=>s+i)],3);if(!r){ok=false;break}for(const[t,v]of tlvs(r))if(t===0x35)for(let i=0;i+21<=v.length;i+=21)if(v.slice(i+1,i+21).some(x=>x))used.add(v[i]+1)}
   if(!ok)used=null;
-  const p=await cmd([0x36,0],3);playlist=[];if(p)for(const[t,v]of tlvs(p))if(t===0x36)playlist=[...v.slice(2)].map(x=>x+1);
+  const p=await cmd([0x36,0],3);playlist=[];live=null;if(p)for(const[t,v]of tlvs(p))if(t===0x36)setLive([...v]);if(used&&!used.has(live))live=null;
   const nm=names(),sel=$('slot');sel.replaceChildren();let first=0;
   for(let i=1;i<=60;i++){const u=used?used.has(i):null;if(u===false&&!first)first=i;sel.add(new Option(`Slot ${i}${u?' - replace '+(nm[i]||'existing'):u===false?' - empty':' - unknown'}`,i))}
   sel.value=first||60;
-  const box=$('saved');box.replaceChildren();if(used)for(const i of[...used].sort((a,b)=>a-b)){const b=document.createElement('button');b.textContent='▶ '+(nm[i]||'Slot '+i);b.onclick=()=>run(async()=>{await play(i);say('Playing '+(nm[i]||'slot '+i)+'.','ok')});box.append(b)}
-  if(!box.children.length)box.textContent=used?'Nothing saved yet.':'The bag did not list its slots.'}
-async function play(slot){const l=playlist.includes(slot)?playlist:[...playlist,slot];const r=await cmd([0x36,...tl(l.length+2),1,l.indexOf(slot),...l.map(x=>x-1)]);if(!r||r[0]!==0)throw Error('The bag did not accept the play command.');playlist=l}
+  renderSaved()}
+const thumbs=()=>JSON.parse(localStorage.getItem('bag-thumbs-'+(dev?.name||''))||'{}');
+let live=null;
+const picOf=i=>{const n=names()[i],p=n&&PRESETS.find(x=>x[1]===n);return p?'designs/'+p[0]:thumbs()[i]||''};
+function renderSaved(){
+  const box=$('saved'),nm=names();box.replaceChildren();
+  if(used)for(const i of[...used].sort((a,b)=>a-b)){const b=document.createElement('button'),on=i===live,src=picOf(i);let pic;if(src){pic=new Image();pic.src=src;pic.alt=''}else{pic=document.createElement('div');pic.className='ph';pic.textContent=i}
+    b.append(pic,(deleting?'✕ ':on?'● LIVE ':'▶ ')+(nm[i]||'Slot '+i));b.className=deleting?'del':on?'live':'';if(on)b.setAttribute('aria-current','true');b.disabled=busy;
+    b.onclick=()=>deleting?remove(i,nm[i]):run(async()=>{await play(i);say((nm[i]||'Slot '+i)+' is live.','ok')});box.append(b)}
+  $('savedhint').textContent=!used?'The bag did not list its slots.':!used.size?'Nothing saved yet.':deleting?'Tap a design to delete it from the bag.':'Tap a design to make it live.';
+  const show=!!wr&&live!==null;$('livebox').hidden=!show;if(show){const p=picOf(live);$('liveimg').hidden=!p;if(p&&$('liveimg').getAttribute('src')!==p)$('liveimg').src=p;$('livename').textContent=nm[live]||'Slot '+live;$('liveslot').textContent=(nm[live]?'Slot '+live+' on the bag':'Saved before this app, so there is no preview')+(cycling?'. The bag is cycling through its list.':'')}}
+let cycling=false;
+function setLive(v){if(v.length<2)return;if(v.length>2)playlist=v.slice(2).map(x=>x+1);cycling=v[0]===0;live=playlist[v[1]]??null}
+let deleting=false;
+function setDel(on){deleting=on;$('del').textContent=on?'Cancel deleting':'Delete a design from the bag';renderSaved()}
+function remove(i,name){const what=name||'slot '+i;if(!confirm(`Delete ${what} from the bag? This cannot be undone.`))return;
+  run(async()=>{const r=await cmd([8,2,0,i-1]);if(!r||r[0]!==0)throw Error('The bag did not delete it.');const n=names(),h=thumbs();delete n[i];delete h[i];localStorage.setItem('bag-names-'+dev.name,JSON.stringify(n));localStorage.setItem('bag-thumbs-'+dev.name,JSON.stringify(h));setDel(false);await slots();say(`Deleted ${what}. Slot ${i} is free.`,'ok')})}
+async function play(slot){const l=playlist.includes(slot)?playlist:[...playlist,slot];const r=await cmd([0x36,...tl(l.length+2),1,l.indexOf(slot),...l.map(x=>x-1)]);if(!r||r[0]!==0)throw Error('The bag did not accept the play command.');playlist=l;live=slot;cycling=false;renderSaved()}
 async function run(fn){if(busy)return;busy=true;ui();try{await fn()}catch(e){say(e.message,'err')}finally{busy=false;$('prog').hidden=$('cancel').hidden=true;ui()}}
 const send=()=>run(async()=>{
   const slot=+$('slot').value,nm=names();if((!used||used.has(slot))&&!confirm(`Slot ${slot} ${used?'already has something in it':'may already be in use'}. Replace it?`))return;
@@ -104,6 +124,7 @@ const send=()=>run(async()=>{
       $('prog').value=i/blocks.length;$('status').textContent=`Sending ${Math.round(100*i/blocks.length)}%. Keep this page open.`;
       const r=await cmd(blocks[i]);if(!r)throw Error(`The bag stopped answering at block ${i+1} of ${blocks.length}. Move closer and try again.`);if(r[0]!==0)throw Error(`The bag refused block ${i+1} of ${blocks.length} (code ${r[0]}).`)}
     log(`sent ${a.gif.length} bytes in ${Date.now()-t0} ms`);await sleep(500);nm[slot]=a.name;localStorage.setItem('bag-names-'+dev.name,JSON.stringify(nm));
+    try{const h=thumbs(),x=cv();x.putImageData(new ImageData(a.frames[a.frames.length>>1],W,H),0,0);h[slot]=x.canvas.toDataURL('image/png');localStorage.setItem('bag-thumbs-'+dev.name,JSON.stringify(h))}catch(e){log('no preview saved: '+e.message)}
     await play(slot);await slots();$('slot').value=slot;say(`Sent "${a.name}". It should be looping on the bag now.`,'ok')
   }finally{lock?.release()}});
 // ---------- GIF encoder: whole frames, one palette, no transparency ----------
@@ -137,8 +158,8 @@ async function decode(blob){
     URL.revokeObjectURL(v.src);return pics}
   return[await createImageBitmap(blob)]}
 async function load(blob,name,mine){try{say('Preparing '+name+'...');const pics=await decode(blob);src={pics,name,fps:FPS};view={z:1,x:0,y:0};$('zoom').value=1;$('crop').hidden=!mine;redraw();say(name+' is ready.')}catch(e){say('Could not open that file: '+e.message,'err')}}
-[['s3-wtf-story.gif','WTF story'],['s1-wtf-drips.gif','WTF drips'],['s2-wtf-stamp.gif','WTF stamp'],['s4-braintap-neon.gif','Brain neon'],['s5-braintap-marquee.gif','Brain sign'],['s6-recharging-cells.gif','Cells'],['s7-american-made.gif','American'],['s8-frequency.gif','Frequency'],['01-logo-neon.gif','Logo'],['02-bhlv-big.gif','BHLV'],['03-ask-me.gif','Ask me'],['04-hey-ces.gif','Hey CES'],['05-what-we-do.gif','What we do'],['06-wellness-crew.gif','Crew'],['07-qr-code.png','QR code'],['08-logo-scroll.gif','Scroll']].forEach(([f,n])=>{
-  const b=document.createElement('button'),i=new Image();i.src='designs/'+f;i.alt='';b.append(i,n);b.onclick=async()=>{const r=await fetch('designs/'+f);if(!r.ok)return say('Design not found.','err');load(await r.blob(),n,false)};$(f[0]==='s'?'grid2':'grid').append(b)});
+PRESETS.forEach(([f,n])=>{
+  const b=document.createElement('button'),i=new Image();i.src='designs/'+f;i.alt='';b.append(i,n);b.onclick=async()=>{const r=await fetch('designs/'+f);if(!r.ok)return say('Design not found.','err');load(await r.blob(),n,false)};$(f[0]==='t'?'grid3':f[0]==='s'?'grid2':'grid').append(b)});
 $('test').onclick=()=>{src=null;$('crop').hidden=true;const x=cv();['#f00','#0f0','#00f','#fff'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i%2*W/2,(i>>1)*H/2,W/2,H/2)});x.fillStyle='#000';x.fillRect(W/2-12,H/2-12,24,24);setArt('Test pattern',[grab(x)])};
 $('mk').onclick=async()=>{const t=$('txt').value.trim().toUpperCase();if(!t)return $('txt').focus();src=null;$('crop').hidden=true;try{await document.fonts.load('40px Bangers')}catch{}
   const font=s=>`${s}px Bangers,Impact,sans-serif`,c=$('col').value,frames=[];
@@ -153,7 +174,9 @@ let drag=null;const pv=$('pv');pv.onpointerdown=e=>{if(src&&!$('crop').hidden&&!
 pv.onpointermove=e=>{if(drag){view.x=(e.clientX-drag[0])*W/pv.clientWidth;view.y=(e.clientY-drag[1])*W/pv.clientWidth;quick()}};pv.onpointerup=pv.onpointercancel=()=>{if(drag){drag=null;redraw()}};
 $('light').onchange=e=>run(async()=>{const r=await cmd([6,2,0,+e.target.value]);if(!r||r[0]!==0)throw Error('The bag did not change brightness.')});
 $('connect').onclick=()=>connect(false);$('all').onclick=()=>connect(true);$('send').onclick=send;$('cancel').onclick=()=>stop=true;
+$('del').onclick=()=>setDel(!deleting);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('log').textContent);say('Log copied.')}catch{say('Could not copy. Take a screenshot of the log instead.','err')}};
-function ui(){$('send').disabled=!wr||!art||busy;$('send').textContent=!wr?'Connect first':!art?'Pick something first':busy?'Working...':'Send to bag';$('light').disabled=!wr||busy;$('connect').disabled=busy;$('connect').textContent=wr?'Connected. Tap to reconnect':'Connect to bag';for(const b of document.querySelectorAll('#saved button,.grid button,#test,#pick,#mk,#zoom'))b.disabled=busy}
+function ui(){$('send').disabled=!wr||!art||busy;$('send').textContent=!wr?'Connect first':!art?'Pick something first':busy?'Working...':'Send to bag';$('light').disabled=$('del').disabled=!wr||busy;if(!wr&&deleting)setDel(false);if(!wr)$('livebox').hidden=true;$('connect').disabled=busy;$('connect').textContent=wr?'Connected. Tap to reconnect':'Connect to bag';for(const b of document.querySelectorAll('.grid button,#test,#pick,#mk,#zoom'))b.disabled=busy}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wr&&!busy)cmd([0x36,0],3).then(p=>{if(p&&used){for(const[t,v]of tlvs(p))if(t===0x36)setLive([...v]);renderSaved()}}).catch(()=>{})});
 ui();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>log('offline mode unavailable: '+e.message));
 </script></body></html>

@@ -12,6 +12,7 @@ button{cursor:pointer;font-weight:600}button.main{background:#00a5e0;border-colo
 button:disabled{opacity:.4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row>*{flex:1 1 auto}
 #status{padding:10px 12px;border-radius:10px;background:#12141f;margin:10px 0;overflow-wrap:anywhere}#status.err{background:#4a1020}#status.ok{background:#0d3a22}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{padding:4px;min-height:0;font-size:12px;font-weight:500}.grid img{width:100%;display:block;image-rendering:pixelated;border-radius:6px;background:#000;margin-bottom:4px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.days button{padding:10px 2px;font-size:14px}.days button[aria-pressed=true]{border-color:#00beff;color:#00beff;font-weight:800}#dayname{margin:10px 0;color:#fff}h3{margin:26px 0 6px}
 #livebox{display:flex;gap:14px;align-items:center;background:#12141f;border:2px solid #3dff8a;border-radius:12px;padding:10px;margin:12px 0}#livebox img{width:84px;aspect-ratio:3/4;object-fit:contain;image-rendering:pixelated;background:#000;border-radius:6px}#livebox b{display:block;font-size:20px;overflow-wrap:anywhere}#livebox span{color:#3dff8a;font-weight:700;font-size:13px;letter-spacing:1px}
 .grid .live{border:3px solid #3dff8a;color:#3dff8a;font-weight:800}.grid .del{border-color:#ff4b4b;color:#ff8a8a}.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:#000;border-radius:6px;margin-bottom:4px;font-size:26px;color:#6c7391}
 #pv{display:block;width:min(62vw,270px);margin:12px auto;image-rendering:pixelated;background:#000;border:2px solid #3a4060;border-radius:8px;touch-action:none}
@@ -21,8 +22,11 @@ progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:
 <button class="main" id="connect">Connect to bag</button>
 <div id="status" role="status">Close LOY SPACE on every phone, turn the bag on, then tap Connect.</div>
 <div id="livebox" hidden><img id="liveimg" alt=""><div><span>LIVE NOW</span><b id="livename"></b><small class="sm" id="liveslot"></small></div></div>
-<h2>1. Pick something</h2>
-<div class="sm">New: pilot designs</div><div id="grid3" class="grid"></div><div class="sm">Shirt art</div><div id="grid2" class="grid"></div><div class="sm">BHLV basics</div><div id="grid" class="grid"></div>
+<h2>1. Pick a day or a design</h2>
+<div class="days" id="days" role="group" aria-label="CES day"></div><div id="dayname" class="sm"></div><div id="grid4" class="grid"></div>
+<div class="row"><button id="setsend" disabled>Send this day's set</button><button id="setplay" disabled>Rotate this set</button></div>
+<div class="sm" id="setinfo"></div>
+<h3>All designs</h3><div class="sm">CES and Vegas</div><div id="grid5" class="grid"></div><div class="sm">Shirt art 2</div><div id="grid3" class="grid"></div><div class="sm">Shirt art</div><div id="grid2" class="grid"></div><div class="sm">BHLV basics</div><div id="grid" class="grid"></div>
 <div class="row"><button id="test">Test pattern</button><button id="pick">My photo, GIF or video</button></div>
 <input type="file" id="file" accept="image/*,video/*" hidden>
 <div class="row"><input id="txt" placeholder="Or type a message" maxlength="80" aria-label="Message"><select id="fx" aria-label="Text style"><option value="still">Still</option><option value="scroll">Scroll</option></select><select id="col" aria-label="Text color"><option value="#00beff">Cyan</option><option value="#ff2896">Pink</option><option value="#ffcd1e">Yellow</option><option value="#ffffff">White</option></select><button id="mk">Make</button></div>
@@ -44,7 +48,13 @@ progress{width:100%;height:14px;accent-color:#ff2896}label{font-size:14px;color:
 <script>
 'use strict';
 const $=id=>document.getElementById(id), SVC=0xfff0, W2=0xfff2, N1=0xfff1, FPS=10, MAXSEC=10;
-const PRESETS=[['t1-bfr-muscle.gif','BFR'],['t2-stronger-bones.gif','Bones'],['t3-osteostrong-skeleton.gif','OsteoStrong'],['t4-foundation-first.gif','Foundation'],['t5-hydrogen.gif','Hydrogen'],['t6-braintap-flex.gif','Brain flex'],['t7-braintap-poolside.gif','Brain pool'],['t8-owh-eagle.gif','OWH'],['t9-jtf-k9s.gif','JTF K9s'],['ta-chakra-wings.gif','Chakra'],['tb-nevada-bfr.gif','Nevada'],['tc-submariner.gif','Submariner'],['s3-wtf-story.gif','WTF story'],['s1-wtf-drips.gif','WTF drips'],['s2-wtf-stamp.gif','WTF stamp'],['s4-braintap-neon.gif','Brain neon'],['s5-braintap-marquee.gif','Brain sign'],['s6-recharging-cells.gif','Cells'],['s7-american-made.gif','American'],['s8-frequency.gif','Frequency'],['01-logo-neon.gif','Logo'],['03-ask-me.gif','Ask me'],['06-wellness-crew.gif','Crew'],['07-qr-code.png','QR code']];
+const PRESETS=[['u1-strip-cruise.gif','The Strip'],['u2-sphere.gif','Sphere'],['u3-jackpot.gif','Jackpot'],['u4-welcome-sign.gif','Welcome'],['u5-upgrade.gif','Upgrade me'],['u6-pemf-schumann.gif','PEMF owl'],['u7-red-light.gif','Red light'],['t1-bfr-muscle.gif','BFR'],['t2-stronger-bones.gif','Bones'],['t3-osteostrong-skeleton.gif','OsteoStrong'],['t4-foundation-first.gif','Foundation'],['t5-hydrogen.gif','Hydrogen'],['t6-braintap-flex.gif','Brain flex'],['t7-braintap-poolside.gif','Brain pool'],['t8-owh-eagle.gif','OWH'],['t9-jtf-k9s.gif','JTF K9s'],['ta-chakra-wings.gif','Chakra'],['tb-nevada-bfr.gif','Nevada'],['tc-submariner.gif','Submariner'],['s3-wtf-story.gif','WTF story'],['s1-wtf-drips.gif','WTF drips'],['s2-wtf-stamp.gif','WTF stamp'],['s4-braintap-neon.gif','Brain neon'],['s5-braintap-marquee.gif','Brain sign'],['s6-recharging-cells.gif','Cells'],['s7-american-made.gif','American'],['s8-frequency.gif','Frequency'],['01-logo-neon.gif','Vegas logo'],['03-ask-me.gif','Ask me'],['06-wellness-crew.gif','Vegas crew'],['07-qr-code.png','QR soft'],['09-qr-big.png','QR big']];
+const DAYS=[['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','Sphere','Welcome','Jackpot','Brain flex','QR soft']],
+['Tue 5','Media day 2: brain and frequency',['Sphere','Frequency','Brain neon','PEMF owl','Brain pool','QR soft']],
+['Wed 6','Opening day: light, water and energy',['Welcome','Red light','Hydrogen','Cells','Upgrade me','QR soft']],
+['Thu 7','Strength day: muscle and bone',['Jackpot','BFR','OsteoStrong','Foundation','Bones','QR soft']],
+['Fri 8','Heroes day: American made',['The Strip','American','OWH','JTF K9s','Submariner','Chakra','QR soft']],
+['Sat 9','Finale: the greatest hits',['The Strip','WTF story','Sphere','Jackpot','Nevada','Vegas crew','QR soft']]];
 let W=96,H=128,dev=null,wr=null,sno=1,rx=[],waiters=new Map(),busy=false,stop=false,playlist=[],art=null,src=null,view={z:1,x:0,y:0},timer=0;
 const log=s=>{const l=$('log');l.textContent+=new Date().toISOString().slice(11,23)+' '+s+'\n';l.scrollTop=l.scrollHeight};
 const say=(s,c='')=>{$('status').textContent=s;$('status').className=c;log('* '+s)};
@@ -116,17 +126,31 @@ function remove(i,name){const what=name||'slot '+i;if(!confirm(`Delete ${what} f
   run(async()=>{const r=await cmd([8,2,0,i-1]);if(!r||r[0]!==0)throw Error('The bag did not delete it.');const n=names(),h=thumbs();delete n[i];delete h[i];localStorage.setItem('bag-names-'+dev.name,JSON.stringify(n));localStorage.setItem('bag-thumbs-'+dev.name,JSON.stringify(h));setDel(false);await slots();say(`Deleted ${what}. Slot ${i} is free.`,'ok')})}
 async function play(slot){const l=playlist.includes(slot)?playlist:[...playlist,slot];const r=await cmd([0x36,...tl(l.length+2),1,l.indexOf(slot),...l.map(x=>x-1)]);if(!r||r[0]!==0)throw Error('The bag did not accept the play command.');playlist=l;live=slot;cycling=false;renderSaved()}
 async function run(fn){if(busy)return;busy=true;ui();try{await fn()}catch(e){say(e.message,'err')}finally{busy=false;$('prog').hidden=$('cancel').hidden=true;ui()}}
+async function upload(slot,label=''){
+  const a=art,nm=names(),secs=Math.max(1,Math.ceil(a.frames.length/a.fps)),blocks=program(a.gif,W,H,slot,secs,+$('blk').value);$('prog').hidden=$('cancel').hidden=false;const t0=Date.now();
+  for(let i=0;i<blocks.length;i++){if(stop)throw Error('Cancelled. That slot is incomplete, so send again to fix it.');
+    $('prog').value=i/blocks.length;$('status').textContent=`${label}Sending ${Math.round(100*i/blocks.length)}%. Keep this page open.`;
+    const r=await cmd(blocks[i]);if(!r)throw Error(`The bag stopped answering at block ${i+1} of ${blocks.length}. Move closer and try again.`);if(r[0]!==0)throw Error(`The bag refused block ${i+1} of ${blocks.length} (code ${r[0]}).`)}
+  log(`sent ${a.gif.length} bytes in ${Date.now()-t0} ms`);await sleep(500);nm[slot]=a.name;localStorage.setItem('bag-names-'+dev.name,JSON.stringify(nm));
+  try{const h=thumbs(),x=cv();x.putImageData(new ImageData(a.frames[a.frames.length>>1],W,H),0,0);h[slot]=x.canvas.toDataURL('image/png');localStorage.setItem('bag-thumbs-'+dev.name,JSON.stringify(h))}catch(e){log('no preview saved: '+e.message)}
+  await play(slot);await slots()}
+async function awake(fn){stop=false;let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch{}try{await fn()}finally{lock?.release()}}
 const send=()=>run(async()=>{
   const slot=+$('slot').value,nm=names();if((!used||used.has(slot))&&!confirm(`Slot ${slot} ${used?'already has something in it':'may already be in use'}. Replace it?`))return;
-  stop=false;let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch{}
-  try{const a=art,secs=Math.max(1,Math.ceil(a.frames.length/a.fps)),blocks=program(a.gif,W,H,slot,secs,+$('blk').value);$('prog').hidden=$('cancel').hidden=false;const t0=Date.now();
-    for(let i=0;i<blocks.length;i++){if(stop)throw Error('Cancelled. That slot is incomplete, so send again to fix it.');
-      $('prog').value=i/blocks.length;$('status').textContent=`Sending ${Math.round(100*i/blocks.length)}%. Keep this page open.`;
-      const r=await cmd(blocks[i]);if(!r)throw Error(`The bag stopped answering at block ${i+1} of ${blocks.length}. Move closer and try again.`);if(r[0]!==0)throw Error(`The bag refused block ${i+1} of ${blocks.length} (code ${r[0]}).`)}
-    log(`sent ${a.gif.length} bytes in ${Date.now()-t0} ms`);await sleep(500);nm[slot]=a.name;localStorage.setItem('bag-names-'+dev.name,JSON.stringify(nm));
-    try{const h=thumbs(),x=cv();x.putImageData(new ImageData(a.frames[a.frames.length>>1],W,H),0,0);h[slot]=x.canvas.toDataURL('image/png');localStorage.setItem('bag-thumbs-'+dev.name,JSON.stringify(h))}catch(e){log('no preview saved: '+e.message)}
-    await play(slot);await slots();$('slot').value=slot;say(`Sent "${a.name}". It should be looping on the bag now.`,'ok')
-  }finally{lock?.release()}});
+  await awake(async()=>{await upload(slot);$('slot').value=slot;say(`Sent "${art.name}". It should be looping on the bag now.`,'ok')})});
+// ---------- CES day sets ----------
+let day=0;
+const slotOf=n=>{const nm=names();return used?[...used].sort((a,b)=>a-b).find(i=>nm[i]===n):undefined};
+const missing=()=>DAYS[day][2].filter(n=>!slotOf(n));
+function showDay(){const[,t,l]=DAYS[day];[...$('days').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===day));$('dayname').textContent=t;$('grid4').replaceChildren(...l.map(n=>tile(PRESETS.find(p=>p[1]===n))));setUi()}
+function setUi(){const l=DAYS[day][2],m=missing(),on=!!wr&&!!used&&!busy;$('setsend').disabled=!on||!m.length;$('setplay').disabled=!on||l.length-m.length<2;
+  $('setinfo').textContent=!wr?'Connect to send a whole day at once.':!used?'The bag did not list its slots, so send these one at a time.':m.length?`${l.length-m.length} of ${l.length} are on the bag. Sending skips those and only uses empty slots.`:`All ${l.length} are on the bag.`;for(const b of $('grid4').children)b.disabled=busy}
+$('setsend').onclick=()=>run(()=>awake(async()=>{const m=missing(),free=Array.from({length:60},(_,i)=>i+1).filter(i=>!used.has(i));if(free.length<m.length)throw Error(`This set needs ${m.length} empty slots and the bag has ${free.length}. Delete a few designs first.`);
+  for(let k=0;k<m.length;k++){if(stop)throw Error('Cancelled.');const p=PRESETS.find(x=>x[1]===m[k]),r=await fetch('designs/'+p[0]);if(!r.ok)throw Error(p[1]+' was not found.');await load(await r.blob(),p[1],false);if(art?.name!==p[1])throw Error('Could not open '+p[1]+'.');await upload(free[k],`${p[1]} (${k+1} of ${m.length}): `);if(!slotOf(p[1]))throw Error(p[1]+' did not save. The bag may be full, so delete a few designs.')}
+  say(`${DAYS[day][0]} set is on the bag.`,'ok')}));
+$('setplay').onclick=()=>run(async()=>{const ids=DAYS[day][2].map(slotOf).filter(Boolean);const r=await cmd([0x36,...tl(ids.length+2),0,0,...ids.map(x=>x-1)]);if(!r||r[0]!==0)throw Error('The bag did not accept the rotation.');playlist=ids;live=ids[0];cycling=true;renderSaved();say(`Rotating ${ids.length} designs. Tap any saved design to stop on it.`,'ok')});
+const askLive=()=>cmd([0x36,0],3).then(p=>{if(p&&used){const was=live+'/'+cycling;for(const[t,v]of tlvs(p))if(t===0x36)setLive([...v]);if(was!==live+'/'+cycling)renderSaved()}}).catch(()=>{});
+setInterval(()=>{if(cycling&&wr&&!busy&&!deleting&&document.visibilityState==='visible')askLive()},3000);
 // ---------- GIF encoder: whole frames, one palette, no transparency ----------
 function encode(frames,fps){
   const cnt=new Uint32Array(32768),R=new Float64Array(32768),G=new Float64Array(32768),B=new Float64Array(32768),key=(d,i)=>d[i]>>3<<10|d[i+1]>>3<<5|d[i+2]>>3;
@@ -158,8 +182,10 @@ async function decode(blob){
     URL.revokeObjectURL(v.src);return pics}
   return[await createImageBitmap(blob)]}
 async function load(blob,name,mine){try{say('Preparing '+name+'...');const pics=await decode(blob);src={pics,name,fps:FPS};view={z:1,x:0,y:0};$('zoom').value=1;$('crop').hidden=!mine;redraw();say(name+' is ready.')}catch(e){say('Could not open that file: '+e.message,'err')}}
-PRESETS.forEach(([f,n])=>{
-  const b=document.createElement('button'),i=new Image();i.src='designs/'+f;i.alt='';b.append(i,n);b.onclick=async()=>{const r=await fetch('designs/'+f);if(!r.ok)return say('Design not found.','err');load(await r.blob(),n,false)};$(f[0]==='t'?'grid3':f[0]==='s'?'grid2':'grid').append(b)});
+const tile=([f,n])=>{const b=document.createElement('button'),i=new Image();i.src='designs/'+f;i.alt='';b.append(i,n);b.onclick=async()=>{const r=await fetch('designs/'+f);if(!r.ok)return say('Design not found.','err');load(await r.blob(),n,false)};return b};
+PRESETS.forEach(p=>$({t:'grid3',s:'grid2',u:'grid5'}[p[0][0]]||'grid').append(tile(p)));
+DAYS.forEach(([d],i)=>{const b=document.createElement('button');b.textContent=d;b.onclick=()=>{day=i;showDay()};$('days').append(b)});
+{const n=new Date(),k=n.getDate()-4;if(n.getFullYear()===2027&&n.getMonth()===0&&k>=0&&k<6)day=k}
 $('test').onclick=()=>{src=null;$('crop').hidden=true;const x=cv();['#f00','#0f0','#00f','#fff'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i%2*W/2,(i>>1)*H/2,W/2,H/2)});x.fillStyle='#000';x.fillRect(W/2-12,H/2-12,24,24);setArt('Test pattern',[grab(x)])};
 $('mk').onclick=async()=>{const t=$('txt').value.trim().toUpperCase();if(!t)return $('txt').focus();src=null;$('crop').hidden=true;try{await document.fonts.load('40px Bangers')}catch{}
   const font=s=>`${s}px Bangers,Impact,sans-serif`,c=$('col').value,frames=[];
@@ -176,7 +202,7 @@ $('light').onchange=e=>run(async()=>{const r=await cmd([6,2,0,+e.target.value]);
 $('connect').onclick=()=>connect(false);$('all').onclick=()=>connect(true);$('send').onclick=send;$('cancel').onclick=()=>stop=true;
 $('del').onclick=()=>setDel(!deleting);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('log').textContent);say('Log copied.')}catch{say('Could not copy. Take a screenshot of the log instead.','err')}};
-function ui(){$('send').disabled=!wr||!art||busy;$('send').textContent=!wr?'Connect first':!art?'Pick something first':busy?'Working...':'Send to bag';$('light').disabled=$('del').disabled=!wr||busy;if(!wr&&deleting)setDel(false);if(!wr)$('livebox').hidden=true;$('connect').disabled=busy;$('connect').textContent=wr?'Connected. Tap to reconnect':'Connect to bag';for(const b of document.querySelectorAll('.grid button,#test,#pick,#mk,#zoom'))b.disabled=busy}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wr&&!busy)cmd([0x36,0],3).then(p=>{if(p&&used){for(const[t,v]of tlvs(p))if(t===0x36)setLive([...v]);renderSaved()}}).catch(()=>{})});
-ui();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>log('offline mode unavailable: '+e.message));
+function ui(){$('send').disabled=!wr||!art||busy;$('send').textContent=!wr?'Connect first':!art?'Pick something first':busy?'Working...':'Send to bag';$('light').disabled=$('del').disabled=!wr||busy;if(!wr&&deleting)setDel(false);if(!wr)$('livebox').hidden=true;$('connect').disabled=busy;$('connect').textContent=wr?'Connected. Tap to reconnect':'Connect to bag';for(const b of document.querySelectorAll('.grid button,#test,#pick,#mk,#zoom'))b.disabled=busy;setUi()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wr&&!busy)askLive()});
+showDay();ui();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>log('offline mode unavailable: '+e.message));
 </script></body></html>

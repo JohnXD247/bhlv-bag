@@ -1,5 +1,5 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 9;
+self.VERSION = 10;
 self.PRESETS = [
   ['x4-johnxd-flag.gif', 'JohnXD flag'],
   ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
@@ -67,10 +67,10 @@ self.FOLDERS = [
 ];
 // CES 2027 day sets: tab, theme, designs in rotation order.
 self.DAYS = [
-  ['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','JohnXD flag','Sphere','Welcome','Jackpot','Brain flex','Drink that','QR step back']],
-  ['Tue 5','Media day 2: brain and PEMF',['Brain neon','Pulse that','Frequency','Recharge','Brain pool','Feel pulse','QR step back']],
-  ['Wed 6','Opening day: hydrogen and red light',['Welcome','H2-Oh yeah','Red light','Drink that','Molecule','Cells','QR step back']],
-  ['Thu 7','Strength day: B3 bands and OsteoStrong',['Get pumped','Bad bone','Lift light','Skeleton','BFR','Jackpot','QR step back']],
-  ['Fri 8','Heroes day: American made',['The Strip','JohnXD flag','American','OWH','JTF K9s','Submariner','Chakra','QR step back']],
-  ['Sat 9','Finale: the greatest hits',['The Strip','WTF story','Sphere','Get pumped','Brain flex','Skeleton','Jackpot','QR step back']],
+  ['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','JohnXD flag','Sphere','Welcome','Jackpot','Brain flex','Drink that','QR near + far']],
+  ['Tue 5','Media day 2: brain and PEMF',['Brain neon','Pulse that','Frequency','Recharge','Brain pool','Feel pulse','QR near + far']],
+  ['Wed 6','Opening day: hydrogen and red light',['Welcome','H2-Oh yeah','Red light','Drink that','Molecule','Cells','QR near + far']],
+  ['Thu 7','Strength day: B3 bands and OsteoStrong',['Get pumped','Bad bone','Lift light','Skeleton','BFR','Jackpot','QR near + far']],
+  ['Fri 8','Heroes day: American made',['The Strip','JohnXD flag','American','OWH','JTF K9s','Submariner','Chakra','QR near + far']],
+  ['Sat 9','Finale: the greatest hits',['The Strip','WTF story','Sphere','Get pumped','Brain flex','Skeleton','Jackpot','QR near + far']],
 ];

@@ -1,5 +1,5 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 10;
+self.VERSION = 11;
 self.PRESETS = [
   ['x4-johnxd-flag.gif', 'JohnXD flag'],
   ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
@@ -44,6 +44,7 @@ self.PRESETS = [
   ['01-logo-neon.gif', 'Vegas logo'],
   ['03-ask-me.gif', 'Ask me'],
   ['06-wellness-crew.gif', 'Vegas crew'],
+  ['z4-qr-backpack.gif', 'Get this bag'],
   ['z3-qr-both.gif', 'QR near + far'],
   ['z2-qr-tiny.gif', 'QR tiny'],
   ['z1-qr-medium.gif', 'QR medium'],
@@ -63,7 +64,7 @@ self.FOLDERS = [
   ['Red light and energy', ['Red light', 'Cells', 'Chakra', 'Upgrade me']],
   ['Veterans and K9s', ['American', 'OWH', 'JTF K9s', 'Submariner']],
   ['What the F&ck', ['WTF story', 'WTF drips', 'WTF stamp']],
-  ['QR and questions', ['QR near + far', 'QR tiny', 'QR medium', 'QR step back', 'QR soft', 'QR big', 'Ask me']],
+  ['QR and questions', ['Get this bag', 'QR near + far', 'QR tiny', 'QR medium', 'QR step back', 'QR soft', 'QR big', 'Ask me']],
 ];
 // CES 2027 day sets: tab, theme, designs in rotation order.
 self.DAYS = [

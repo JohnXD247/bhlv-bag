@@ -1,5 +1,5 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 12;
+self.VERSION = 13;
 self.PRESETS = [
   ['x4-johnxd-flag.gif', 'JohnXD flag'],
   ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
@@ -41,6 +41,9 @@ self.PRESETS = [
   ['s6-recharging-cells.gif', 'Cells'],
   ['s7-american-made.gif', 'American'],
   ['c3-the-brave.gif', 'The brave'],
+  ['j1-never-alone.gif', 'Never alone'],
+  ['j2-self-upgraded.gif', 'Self upgraded'],
+  ['h2-feel-the-power.gif', 'Feel the power'],
   ['s8-frequency.gif', 'Frequency'],
   ['01-logo-neon.gif', 'Vegas logo'],
   ['03-ask-me.gif', 'Ask me'],
@@ -60,10 +63,10 @@ self.FOLDERS = [
   ['JohnXD', ['JohnXD flag', 'JohnXD Elvis', 'JohnXD sunset', 'Submariner']],
   ['Hydrogen', ['H2-Oh yeah', 'Drink that', 'Molecule', 'Hydrogen']],
   ['PEMF', ['Pulse that', 'Recharge', 'Feel pulse', 'PEMF owl', 'Frequency']],
-  ['B3 BFR bands', ['Get pumped', 'Lift light', 'BFR', 'Nevada']],
+  ['B3 BFR bands', ['Feel the power', 'Get pumped', 'Lift light', 'BFR', 'Nevada']],
   ['OsteoStrong', ['Bad bone', 'Skeleton', 'OsteoStrong', 'Foundation', 'Bones']],
   ['Red light and energy', ['Red light', 'Cells', 'Chakra', 'Upgrade me']],
-  ['Veterans and K9s', ['The brave', 'American', 'OWH', 'JTF K9s', 'Submariner']],
+  ['Veterans and K9s', ['The brave', 'Never alone', 'Self upgraded', 'American', 'OWH', 'JTF K9s', 'Submariner']],
   ['What the F&ck', ['WTF story', 'WTF drips', 'WTF stamp']],
   ['QR and questions', ['Get this bag', 'QR near + far', 'QR tiny', 'QR medium', 'QR step back', 'QR soft', 'QR big', 'Ask me']],
 ];

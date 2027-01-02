@@ -1,5 +1,5 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 11;
+self.VERSION = 12;
 self.PRESETS = [
   ['x4-johnxd-flag.gif', 'JohnXD flag'],
   ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
@@ -40,6 +40,7 @@ self.PRESETS = [
   ['s5-braintap-marquee.gif', 'Brain sign'],
   ['s6-recharging-cells.gif', 'Cells'],
   ['s7-american-made.gif', 'American'],
+  ['c3-the-brave.gif', 'The brave'],
   ['s8-frequency.gif', 'Frequency'],
   ['01-logo-neon.gif', 'Vegas logo'],
   ['03-ask-me.gif', 'Ask me'],
@@ -62,7 +63,7 @@ self.FOLDERS = [
   ['B3 BFR bands', ['Get pumped', 'Lift light', 'BFR', 'Nevada']],
   ['OsteoStrong', ['Bad bone', 'Skeleton', 'OsteoStrong', 'Foundation', 'Bones']],
   ['Red light and energy', ['Red light', 'Cells', 'Chakra', 'Upgrade me']],
-  ['Veterans and K9s', ['American', 'OWH', 'JTF K9s', 'Submariner']],
+  ['Veterans and K9s', ['The brave', 'American', 'OWH', 'JTF K9s', 'Submariner']],
   ['What the F&ck', ['WTF story', 'WTF drips', 'WTF stamp']],
   ['QR and questions', ['Get this bag', 'QR near + far', 'QR tiny', 'QR medium', 'QR step back', 'QR soft', 'QR big', 'Ask me']],
 ];

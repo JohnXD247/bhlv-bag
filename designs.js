@@ -1,5 +1,5 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 13;
+self.VERSION = 14;
 self.PRESETS = [
   ['x4-johnxd-flag.gif', 'JohnXD flag'],
   ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
@@ -33,6 +33,9 @@ self.PRESETS = [
   ['ta-chakra-wings.gif', 'Chakra'],
   ['tb-nevada-bfr.gif', 'Nevada'],
   ['tc-submariner.gif', 'Submariner'],
+  ['k6-evolution.gif', 'Evolution'],
+  ['k1-stop-lifting-heavy.gif', 'Stop lifting'],
+  ['k2-bored-bones.gif', 'Bored bones'],
   ['s3-wtf-story.gif', 'WTF story'],
   ['s1-wtf-drips.gif', 'WTF drips'],
   ['s2-wtf-stamp.gif', 'WTF stamp'],
@@ -63,16 +66,17 @@ self.FOLDERS = [
   ['JohnXD', ['JohnXD flag', 'JohnXD Elvis', 'JohnXD sunset', 'Submariner']],
   ['Hydrogen', ['H2-Oh yeah', 'Drink that', 'Molecule', 'Hydrogen']],
   ['PEMF', ['Pulse that', 'Recharge', 'Feel pulse', 'PEMF owl', 'Frequency']],
-  ['B3 BFR bands', ['Feel the power', 'Get pumped', 'Lift light', 'BFR', 'Nevada']],
-  ['OsteoStrong', ['Bad bone', 'Skeleton', 'OsteoStrong', 'Foundation', 'Bones']],
+  ['B3 BFR bands', ['Stop lifting', 'Feel the power', 'Get pumped', 'Lift light', 'BFR', 'Nevada']],
+  ['OsteoStrong', ['Bored bones', 'Bad bone', 'Skeleton', 'OsteoStrong', 'Foundation', 'Bones']],
   ['Red light and energy', ['Red light', 'Cells', 'Chakra', 'Upgrade me']],
   ['Veterans and K9s', ['The brave', 'Never alone', 'Self upgraded', 'American', 'OWH', 'JTF K9s', 'Submariner']],
+  ['Stories', ['Evolution', 'Stop lifting', 'Bored bones', 'WTF story']],
   ['What the F&ck', ['WTF story', 'WTF drips', 'WTF stamp']],
   ['QR and questions', ['Get this bag', 'QR near + far', 'QR tiny', 'QR medium', 'QR step back', 'QR soft', 'QR big', 'Ask me']],
 ];
 // CES 2027 day sets: tab, theme, designs in rotation order.
 self.DAYS = [
-  ['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','JohnXD flag','Sphere','Welcome','Jackpot','Brain flex','Drink that','QR near + far']],
+  ['Mon 4','Media night at Mandalay: welcome to Vegas',['The Strip','Evolution','JohnXD flag','Sphere','Welcome','Jackpot','Brain flex','Drink that','QR near + far']],
   ['Tue 5','Media day 2: brain and PEMF',['Brain neon','Pulse that','Frequency','Recharge','Brain pool','Feel pulse','QR near + far']],
   ['Wed 6','Opening day: hydrogen and red light',['Welcome','H2-Oh yeah','Red light','Drink that','Molecule','Cells','QR near + far']],
   ['Thu 7','Strength day: B3 bands and OsteoStrong',['Get pumped','Bad bone','Lift light','Skeleton','BFR','Jackpot','QR near + far']],

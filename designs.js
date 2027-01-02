@@ -1,5 +1,5 @@
 // Every design in the app. To add one: put the file in designs/, add a line to PRESETS, add its name to a folder, and raise VERSION.
-self.VERSION = 14;
+self.VERSION = 15;
 self.PRESETS = [
   ['x4-johnxd-flag.gif', 'JohnXD flag'],
   ['w2-johnxd-elvis.gif', 'JohnXD Elvis'],
@@ -33,6 +33,9 @@ self.PRESETS = [
   ['ta-chakra-wings.gif', 'Chakra'],
   ['tb-nevada-bfr.gif', 'Nevada'],
   ['tc-submariner.gif', 'Submariner'],
+  ['m1-we-fight-for-them.gif', 'We fight'],
+  ['m2-good-boy.gif', 'Good boy'],
+  ['m3-backup-arrived.gif', 'Backup arrived'],
   ['k6-evolution.gif', 'Evolution'],
   ['k1-stop-lifting-heavy.gif', 'Stop lifting'],
   ['k2-bored-bones.gif', 'Bored bones'],
@@ -69,8 +72,8 @@ self.FOLDERS = [
   ['B3 BFR bands', ['Stop lifting', 'Feel the power', 'Get pumped', 'Lift light', 'BFR', 'Nevada']],
   ['OsteoStrong', ['Bored bones', 'Bad bone', 'Skeleton', 'OsteoStrong', 'Foundation', 'Bones']],
   ['Red light and energy', ['Red light', 'Cells', 'Chakra', 'Upgrade me']],
-  ['Veterans and K9s', ['The brave', 'Never alone', 'Self upgraded', 'American', 'OWH', 'JTF K9s', 'Submariner']],
-  ['Stories', ['Evolution', 'Stop lifting', 'Bored bones', 'WTF story']],
+  ['Veterans and K9s', ['We fight', 'Good boy', 'Backup arrived', 'The brave', 'Never alone', 'Self upgraded', 'American', 'OWH', 'JTF K9s', 'Submariner']],
+  ['Stories', ['Evolution', 'Stop lifting', 'Bored bones', 'Good boy', 'Backup arrived', 'We fight', 'WTF story']],
   ['What the F&ck', ['WTF story', 'WTF drips', 'WTF stamp']],
   ['QR and questions', ['Get this bag', 'QR near + far', 'QR tiny', 'QR medium', 'QR step back', 'QR soft', 'QR big', 'Ask me']],
 ];
@@ -80,6 +83,6 @@ self.DAYS = [
   ['Tue 5','Media day 2: brain and PEMF',['Brain neon','Pulse that','Frequency','Recharge','Brain pool','Feel pulse','QR near + far']],
   ['Wed 6','Opening day: hydrogen and red light',['Welcome','H2-Oh yeah','Red light','Drink that','Molecule','Cells','QR near + far']],
   ['Thu 7','Strength day: B3 bands and OsteoStrong',['Get pumped','Bad bone','Lift light','Skeleton','BFR','Jackpot','QR near + far']],
-  ['Fri 8','Heroes day: American made',['The Strip','JohnXD flag','American','OWH','JTF K9s','Submariner','Chakra','QR near + far']],
+  ['Fri 8','Heroes day: American made',['The Strip','We fight','Good boy','Backup arrived','JohnXD flag','American','OWH','JTF K9s','Submariner','Chakra','QR near + far']],
   ['Sat 9','Finale: the greatest hits',['The Strip','WTF story','Sphere','Get pumped','Brain flex','Skeleton','Jackpot','QR near + far']],
 ];
